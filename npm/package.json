@@ -1,0 +1,40 @@
+{
+  "name": "raylib-mesh-viewer",
+  "version": "0.1.0",
+  "description": "WebAssembly 3D mesh, point cloud, and Gaussian splat viewer powered by raylib, Assimp, and TinyUSDZ",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./wasm": "./dist/mesh-viewer.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "3d",
+    "mesh-viewer",
+    "gaussian-splatting",
+    "splat",
+    "spz",
+    "ksplat",
+    "gltf",
+    "glb",
+    "obj",
+    "fbx",
+    "usd",
+    "point-cloud",
+    "raylib",
+    "wasm",
+    "webgl2"
+  ],
+  "license": "MIT"
+}

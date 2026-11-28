@@ -1,0 +1,25 @@
+pkgbase = mesh-viewer
+	pkgdesc = 3D mesh, CAD, point cloud, and Gaussian splat viewer in raylib
+	pkgver = 0.1.0
+	pkgrel = 1
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = nlohmann-json
+	makedepends = pkgconf
+	depends = zlib
+	depends = libzip
+	depends = libwebp
+	depends = opencascade
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxinerama
+	depends = libxrandr
+	depends = libxi
+	source = mesh-viewer.desktop
+	sha256sums = SKIP
+
+pkgname = mesh-viewer

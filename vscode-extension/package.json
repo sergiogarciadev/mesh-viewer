@@ -1,0 +1,126 @@
+{
+  "name": "vscode-mesh-splat-viewer",
+  "publisher": "sergiogarciadev",
+  "displayName": "3D Mesh & Gaussian Splat Viewer",
+  "description": "View 3D meshes, point clouds, and Gaussian splats in VS Code using VSCode Mesh Viewer (WASM/WebGL2).",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sergiogarciadev/vscode-mesh-splat-viewer"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+   "keywords": [
+    "mesh",
+    "3d",
+    "point cloud",
+    "gaussian splat",
+    "opengl",
+    "glb",
+    "gltf",
+    "stl",
+    "ply",
+    "obj",
+    "fbx",
+    "dae",
+    "3ds",
+    "3mf",
+    "usd",
+    "usda",
+    "usdc",
+    "usdz",
+    "wrl",
+    "vrml",
+    "vox",
+    "x3d",
+    "x",
+    "dxf",
+    "off",
+    "pcd",
+    "xyz",
+    "pts",
+    "asc",
+    "las",
+    "spz",
+    "splat",
+    "ksplat"
+  ],
+  "pricing": "Free",
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "vscode-mesh-splat-viewer.preview",
+        "displayName": "3D Mesh & Splat Viewer",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.obj" },
+          { "filenamePattern": "*.fbx" },
+          { "filenamePattern": "*.glb" },
+          { "filenamePattern": "*.gltf" },
+          { "filenamePattern": "*.stl" },
+          { "filenamePattern": "*.ply" },
+          { "filenamePattern": "*.dae" },
+          { "filenamePattern": "*.3ds" },
+          { "filenamePattern": "*.3mf" },
+          { "filenamePattern": "*.usd" },
+          { "filenamePattern": "*.usda" },
+          { "filenamePattern": "*.usdc" },
+          { "filenamePattern": "*.usdz" },
+          { "filenamePattern": "*.wrl" },
+          { "filenamePattern": "*.vrml" },
+          { "filenamePattern": "*.vox" },
+          { "filenamePattern": "*.x3d" },
+          { "filenamePattern": "*.x" },
+          { "filenamePattern": "*.dxf" },
+          { "filenamePattern": "*.off" },
+          { "filenamePattern": "*.pcd" },
+          { "filenamePattern": "*.xyz" },
+          { "filenamePattern": "*.pts" },
+          { "filenamePattern": "*.asc" },
+          { "filenamePattern": "*.las" },
+          { "filenamePattern": "*.spz" },
+          { "filenamePattern": "*.splat" },
+          { "filenamePattern": "*.ksplat" }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "vscode-mesh-splat-viewer.openWith",
+        "title": "Open in 3D Mesh & Splat Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "vscode-mesh-splat-viewer.openWith",
+          "when": "resourceExtname =~ /\\.(obj|fbx|glb|gltf|stl|ply|dae|3ds|3mf|usd|usda|usdc|usdz|wrl|vrml|vox|x3d|x|dxf|off|pcd|xyz|pts|asc|las|spz|splat|ksplat)$/i",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+
+  "scripts": {
+    "sync-viewer": "node -e \"const fs=require('fs'),p=require('path');fs.mkdirSync('media/viewer/dist',{recursive:true});for(const f of ['index.js','dist/mesh-viewer.mjs','dist/mesh-viewer.wasm']){fs.copyFileSync(p.join('node_modules/vscode-mesh-splat-viewer',f),p.join('media/viewer',f));}\"",
+    "postinstall": "npm run sync-viewer",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "vscode-mesh-splat-viewer": "file:../npm"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.146.0",
+    "@vscode/vsce": "4.1.1"
+  }
+}

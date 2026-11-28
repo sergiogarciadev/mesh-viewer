@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Mesh Viewer
+Comment=3D Mesh, CAD, Point Cloud, and Gaussian Splat Viewer
+Exec=mesh-viewer %f
+Terminal=false
+Type=Application
+Categories=Graphics;3DGraphics;Viewer;
+MimeType=model/obj;model/gltf-binary;model/gltf+json;model/stl;model/vrml;model/3mf;
